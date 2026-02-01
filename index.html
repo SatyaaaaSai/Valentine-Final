@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Vidhyaa</title>
+    <style>
+        /* Written for Vidhyaa. Always. */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #fef9f3;
+            --blush: #ffe5e5;
+            --lavender: #f5f3ff;
+            --soft-pink: #ffd4d4;
+            --text-dark: #4a4a4a;
+            --text-light: #6b6b6b;
+            --shadow: rgba(0, 0, 0, 0.08);
+            --accent: #ff9a9e;
+            --disabled: #d0d0d0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--blush) 50%, var(--lavender) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .slides-wrapper {
+            display: flex;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 400%;
+        }
+
+        .screen {
+            background: white;
+            border-radius: 24px;
+            padding: 48px 32px;
+            box-shadow: 0 20px 60px var(--shadow);
+            text-align: center;
+            width: 25%;
+            flex-shrink: 0;
+        }
+
+        .slides-wrapper.slide-1 {
+            transform: translateX(0);
+        }
+
+        .slides-wrapper.slide-2 {
+            transform: translateX(-25%);
+        }
+
+        .slides-wrapper.slide-3 {
+            transform: translateX(-50%);
+        }
+
+        .slides-wrapper.slide-4 {
+            transform: translateX(-75%);
+        }
+
+        /* Screen 1: System Alert */
+        .monospace {
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, monospace;
+        }
+
+        .alert-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            color: var(--text-light);
+            font-size: 16px;
+            margin-bottom: 32px;
+        }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 12px rgba(255, 154, 158, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 154, 158, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* Screen 2: Progress */
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(0, 0, 0, 0.08);
+            border-radius: 4px;
+            margin: 32px 0 24px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff9a9e 0%, #fecfef 100%);
+            border-radius: 4px;
+            transition: width 0.4s ease;
+        }
+
+        .progress-text {
+            font-size: 14px;
+            color: var(--text-light);
+            margin: 16px 0 24px;
+            min-height: 20px;
+            transition: opacity 0.3s ease;
+        }
+
+        .memory-text {
+            background: var(--blush);
+            padding: 24px;
+            border-radius: 16px;
+            margin: 32px 0;
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--text-dark);
+            text-align: left;
+        }
+
+        .permission-text {
+            margin: 24px 0 16px;
+            font-size: 16px;
+            color: var(--text-dark);
+        }
+
+        /* Screen 3: Question */
+        .question-intro {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 32px;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        .main-question {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 40px;
+            color: var(--text-dark);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+        }
+
+        .btn-no {
+            background: white;
+            border: 2px solid var(--disabled);
+            color: var(--text-light);
+            transition: transform 0.3s ease, opacity 0.3s ease, background 0.3s ease;
+        }
+
+        .btn-no:hover:not(.disabled) {
+            transform: translate(8px, 8px);
+        }
+
+        .btn-no.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: var(--disabled);
+            color: white;
+        }
+
+        .helper-text {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-top: 12px;
+            font-style: italic;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .helper-text.show {
+            opacity: 1;
+        }
+
+        /* Screen 4: Final */
+        .heart-icon {
+            font-size: 64px;
+            margin-bottom: 24px;
+            animation: gentlePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .final-message {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .final-subtext {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--text-light);
+            font-style: italic;
+            margin-bottom: 32px;
+        }
+
+        .closing-message {
+            margin-top: 40px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .closing-message p {
+            font-size: 22px;
+            line-height: 1.6;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        .closing-message .signature {
+            font-size: 15px;
+            color: var(--text-light);
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        /* Floating hearts background */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .hearts-bg.show {
+            opacity: 1;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.3;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+            }
+            25% {
+                transform: translateY(-20px) translateX(10px);
+            }
+            75% {
+                transform: translateY(-10px) translateX(-10px);
+            }
+        }
+
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 480px) {
+            .screen {
+                padding: 36px 24px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .main-question {
+                font-size: 20px;
+            }
+
+            .btn {
+                padding: 14px 32px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-bg" id="heartsBg"></div>
+    
+    <div class="container">
+        <div class="slides-wrapper slide-1" id="slidesWrapper">
+            <!-- Slide 1: System Alert -->
+            <div class="screen" id="screen1">
+                <div class="alert-icon">💔</div>
+                <h1 class="monospace">System Alert</h1>
+                <p class="subtitle monospace">Bug Detected</p>
+                <p class="subtitle" style="margin-top: -20px;">Missing dependency: My Valentine</p>
+                <button class="btn" onclick="goToScreen2()">Fix Bug</button>
+            </div>
+
+            <!-- Slide 2: Fixing -->
+            <div class="screen" id="screen2">
+                <h1 class="monospace">Applying Patch...</h1>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <p class="progress-text monospace" id="progressText"></p>
+                <div id="memorySection" style="display: none;">
+                    <div class="memory-text">
+                        I still remember the craziest ride we took from Bhimavaram to your sister's home. That day was pure chaos… and pure fun. I'm hoping for many more adventures like that — with love, laughter, and you.
+                    </div>
+                    <p class="permission-text">Patch requires user permission 💗</p>
+                    <button class="btn" onclick="goToScreen3()">Allow</button>
+                </div>
+            </div>
+
+            <!-- Slide 3: Question -->
+            <div class="screen" id="screen3">
+                <p class="question-intro">
+                    Vidhyaa,<br>
+                    some bugs aren't mistakes.<br>
+                    They're reminders of what's missing.
+                </p>
+                <p class="main-question">Will you be my Valentine?</p>
+                <div class="button-group">
+                    <button class="btn btn-yes" onclick="goToScreen4()">YES</button>
+                    <button class="btn btn-no" id="btnNo" onmouseover="handleNoHover()">NO</button>
+                </div>
+                <p class="helper-text" id="helperText">This option is deprecated.</p>
+            </div>
+
+            <!-- Slide 4: Final -->
+            <div class="screen" id="screen4">
+                <div class="heart-icon">❤️</div>
+                <p class="final-message">Bug Accepted</p>
+                <p class="final-subtext">
+                    I'd choose you again,<br>
+                    even if the system crashes.
+                </p>
+                <div class="closing-message">
+                    <p>I love you, always.</p>
+                    <p class="signature">From your developer — and I promise I'll succeed, no matter what.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // No bug. Just love ❤️
+        console.log('No bug. Just love ❤️');
+
+        let noHoverCount = 0;
+        const slidesWrapper = document.getElementById('slidesWrapper');
+
+        function goToScreen2() {
+            slidesWrapper.className = 'slides-wrapper slide-2';
+            setTimeout(runProgress, 800);
+        }
+
+        function goToScreen3() {
+            slidesWrapper.className = 'slides-wrapper slide-3';
+        }
+
+        function goToScreen4() {
+            slidesWrapper.className = 'slides-wrapper slide-4';
+            setTimeout(() => {
+                const heartsBg = document.getElementById('heartsBg');
+                heartsBg.classList.add('show');
+                createFloatingHearts();
+            }, 800);
+        }
+
+        function runProgress() {
+            const progressText = document.getElementById('progressText');
+            const progressBar = document.getElementById('progressBar');
+            const memorySection = document.getElementById('memorySection');
+            
+            const steps = [
+                { text: 'Checking heart...', progress: 33 },
+                { text: 'Applying patch...', progress: 66 },
+                { text: 'Almost done...', progress: 100 }
+            ];
+            
+            let index = 0;
+            
+            function showNextStep() {
+                if (index < steps.length) {
+                    progressText.style.opacity = '0';
+                    setTimeout(() => {
+                        progressText.textContent = steps[index].text;
+                        progressText.style.opacity = '1';
+                        progressBar.style.width = steps[index].progress + '%';
+                        index++;
+                        setTimeout(showNextStep, 1200);
+                    }, 300);
+                } else {
+                    setTimeout(() => {
+                        progressText.style.opacity = '0';
+                        setTimeout(() => {
+                            memorySection.style.display = 'block';
+                            setTimeout(() => {
+                                memorySection.style.opacity = '0';
+                                memorySection.style.transition = 'opacity 0.6s ease';
+                                setTimeout(() => {
+                                    memorySection.style.opacity = '1';
+                                }, 50);
+                            }, 50);
+                        }, 300);
+                    }, 500);
+                }
+            }
+            
+            showNextStep();
+        }
+
+        function handleNoHover() {
+            const btnNo = document.getElementById('btnNo');
+            const helperText = document.getElementById('helperText');
+            
+            if (btnNo.classList.contains('disabled')) {
+                return;
+            }
+            
+            noHoverCount++;
+            
+            if (noHoverCount >= 5) {
+                helperText.classList.add('show');
+                btnNo.classList.add('disabled');
+            }
+        }
+
+        function createFloatingHearts() {
+            const heartsBg = document.getElementById('heartsBg');
+            const heartPositions = [
+                { left: '10%', top: '20%', delay: 0 },
+                { left: '85%', top: '15%', delay: 1 },
+                { left: '15%', top: '70%', delay: 2 },
+                { left: '80%', top: '65%', delay: 1.5 },
+                { left: '50%', top: '40%', delay: 0.5 }
+            ];
+            
+            heartPositions.forEach(pos => {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = '💗';
+                heart.style.left = pos.left;
+                heart.style.top = pos.top;
+                heart.style.animationDelay = `${pos.delay}s`;
+                heartsBg.appendChild(heart);
+            });
+        }
+    </script>
+</body>
+</html>
+<!-- Written for Vidhyaa. Always. -->
